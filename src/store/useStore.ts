@@ -11,7 +11,7 @@ export const useStore = create<AppState>()(
       chatHistory: {},
       isStreaming: false,
       isSidebarOpen: true,
-      theme: 'dark',
+      theme: 'light',
       user: null,
       isAuthLoading: true,
       selectedModel: 'gpt-4-turbo',
