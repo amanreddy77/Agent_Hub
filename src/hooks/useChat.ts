@@ -44,7 +44,6 @@ export const useChat = () => {
       try {
         // Simulate streaming response
         await simulateStreamingResponse(
-          aiMessageId,
           content,
           controller.signal,
           (chunk: string) => {
@@ -82,7 +81,7 @@ export const useChat = () => {
 
 // Simulate streaming response (replace with actual API call)
 async function simulateStreamingResponse(
-  messageId: string,
+  // messageId: string,
   userInput: string,
   signal: AbortSignal,
   onChunk: (chunk: string) => void

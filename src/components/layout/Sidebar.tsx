@@ -34,7 +34,7 @@ export const Sidebar = () => {
     activeAgentId,
     setActiveAgent,
     isSidebarOpen,
-    toggleSidebar,
+    // toggleSidebar,
     theme,
     toggleTheme,
     user,

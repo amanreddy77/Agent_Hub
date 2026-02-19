@@ -68,7 +68,7 @@ export const ChatTopBar = () => {
 
       // Add messages
       doc.setFontSize(11);
-      messages.forEach((message, index) => {
+      messages.forEach((message) => {
         // Check if we need a new page
         if (yPosition > pageHeight - margin - 20) {
           doc.addPage();

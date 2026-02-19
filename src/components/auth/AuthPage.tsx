@@ -20,9 +20,9 @@ export const AuthPage = () => {
 
     try {
       if (mode === 'login') {
-        await loginWithEmail(email, password);
+        await loginWithEmail(email);
       } else {
-        await signupWithEmail(email, password, displayName);
+        await signupWithEmail(email, displayName);
       }
     } finally {
       setIsLoading(false);

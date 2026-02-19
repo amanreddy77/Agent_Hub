@@ -12,7 +12,7 @@ export const useAuth = () => {
     setAuthLoading(false);
   }, [setAuthLoading]);
 
-  const loginWithEmail = async (email: string, password: string) => {
+  const loginWithEmail = async (email: string) => {
     try {
       // Simulate API delay
       await new Promise(resolve => setTimeout(resolve, 800));
@@ -35,7 +35,8 @@ export const useAuth = () => {
     }
   };
 
-  const signupWithEmail = async (email: string, password: string, displayName: string) => {
+  const signupWithEmail = async (email: string, // password: string,
+    displayName: string) => {
     try {
       // Simulate API delay
       await new Promise(resolve => setTimeout(resolve, 800));

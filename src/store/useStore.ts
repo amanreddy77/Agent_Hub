@@ -5,7 +5,7 @@ import { mockAgents } from '@/data/mockAgents';
 
 export const useStore = create<AppState>()(
   persist(
-    (set, get) => ({
+    (set, ) => ({
       agents: mockAgents,
       activeAgentId: mockAgents[0]?.id || null,
       chatHistory: {},
