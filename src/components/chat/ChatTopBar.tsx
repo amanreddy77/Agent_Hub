@@ -115,38 +115,38 @@ export const ChatTopBar = () => {
   const Icon = getIcon(activeAgent.icon);
 
   return (
-    <div className="flex items-center justify-between px-4 py-3 bg-white dark:bg-gray-950 border-b border-gray-200 dark:border-gray-800">
-      <div className="flex items-center gap-3">
-        <IconButton onClick={toggleSidebar} size="sm">
+    <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-gray-950 border-b border-gray-200 dark:border-gray-800">
+      <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
+        <IconButton onClick={toggleSidebar} size="sm" className="flex-shrink-0">
           <Menu className="w-5 h-5" />
         </IconButton>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <div className={cn(
-            'w-8 h-8 rounded-md flex items-center justify-center',
+            'w-7 h-7 sm:w-8 sm:h-8 rounded-md flex items-center justify-center flex-shrink-0',
             getAgentColor(activeAgent.color)
           )}>
-            <Icon className="w-4 h-4" strokeWidth={2} />
+            <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
           </div>
-          <div>
-            <h2 className="text-sm font-semibold text-gray-900 dark:text-white">
+          <div className="min-w-0">
+            <h2 className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white truncate">
               {activeAgent.name}
             </h2>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400 truncate hidden sm:block">
               {activeAgent.model}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
         <IconButton onClick={handleDownloadPDF} title="Download as PDF" size="sm">
-          <Download className="w-4 h-4" />
+          <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </IconButton>
         <IconButton onClick={handleClearChat} title="Clear chat" size="sm">
-          <Trash2 className="w-4 h-4" />
+          <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
         </IconButton>
-        <IconButton title="More options" size="sm">
+        <IconButton title="More options" size="sm" className="hidden sm:flex">
           <MoreHorizontal className="w-4 h-4" />
         </IconButton>
       </div>

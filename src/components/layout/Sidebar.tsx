@@ -34,7 +34,7 @@ export const Sidebar = () => {
     activeAgentId,
     setActiveAgent,
     isSidebarOpen,
-    // toggleSidebar,
+    toggleSidebar,
     theme,
     toggleTheme,
     user,
@@ -65,18 +65,32 @@ export const Sidebar = () => {
   };
 
   return (
-    <motion.aside
-      initial={false}
-      animate={{
-        width: isSidebarOpen ? 256 : 64,
-      }}
-      transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-      className={cn(
-        'relative h-full',
-        'bg-white dark:bg-gray-950 border-r border-gray-200 dark:border-gray-800',
-        'flex flex-col overflow-hidden'
+    <>
+      {/* Mobile Overlay */}
+      {isSidebarOpen && (
+        <div
+          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+          onClick={toggleSidebar}
+        />
       )}
-    >
+
+      <motion.aside
+        initial={false}
+        animate={{
+          x: typeof window !== 'undefined' && window.innerWidth >= 1024
+            ? 0
+            : (isSidebarOpen ? 0 : -256),
+          width: typeof window !== 'undefined' && window.innerWidth >= 1024
+            ? (isSidebarOpen ? 256 : 64)
+            : 256,
+        }}
+        transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+        className={cn(
+          'fixed lg:relative h-full z-50',
+          'bg-white dark:bg-gray-950 border-r border-gray-200 dark:border-gray-800',
+          'flex flex-col overflow-hidden'
+        )}
+      >
       {/* Header */}
       <div className="border-b border-gray-200 dark:border-gray-800">
         <div className={cn("px-3 py-5", isSidebarOpen && "-mb-1")}>
@@ -111,7 +125,13 @@ export const Sidebar = () => {
             return (
               <button
                 key={agent.id}
-                onClick={() => setActiveAgent(agent.id)}
+                onClick={() => {
+                  setActiveAgent(agent.id);
+                  // Close sidebar on mobile when agent is selected
+                  if (window.innerWidth < 1024) {
+                    toggleSidebar();
+                  }
+                }}
                 className={cn(
                   'w-full rounded-md text-left transition-colors duration-150',
                   'flex items-center group relative',
@@ -258,5 +278,6 @@ export const Sidebar = () => {
         )}
       </div>
     </motion.aside>
+    </>
   );
 };

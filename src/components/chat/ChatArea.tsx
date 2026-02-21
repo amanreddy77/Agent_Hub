@@ -21,10 +21,10 @@ export const ChatArea = () => {
     // Empty state with centered input
     return (
       <div className="flex-1 flex flex-col overflow-y-auto bg-white dark:bg-gray-950">
-        <div className="flex-1 flex items-center justify-center px-4">
+        <div className="flex-1 flex items-center justify-center px-3 sm:px-4">
           <EmptyState />
         </div>
-        <div className="pb-8 px-4">
+        <div className="pb-6 sm:pb-8 px-3 sm:px-4">
           <div className="max-w-3xl mx-auto">
             <ChatInput centered />
           </div>
@@ -37,7 +37,7 @@ export const ChatArea = () => {
   return (
     <div
       ref={chatContainerRef}
-      className="flex-1 overflow-y-auto px-4 py-6 bg-white dark:bg-gray-950"
+      className="flex-1 overflow-y-auto px-3 sm:px-4 py-4 sm:py-6 bg-white dark:bg-gray-950"
     >
       <motion.div
         initial={{ opacity: 0 }}

@@ -92,7 +92,7 @@ export const ModelSelector = () => {
               exit={{ opacity: 0, y: 8, scale: 0.95 }}
               transition={{ type: 'spring', stiffness: 400, damping: 30 }}
               className={cn(
-                'absolute bottom-full left-0 mb-3 w-96 z-50',
+                'absolute bottom-full left-0 mb-3 w-[calc(100vw-2rem)] sm:w-96 max-w-md z-50',
                 'bg-white dark:bg-gray-900',
                 'border-2 border-gray-200 dark:border-gray-700',
                 'rounded-2xl shadow-2xl shadow-gray-900/10 dark:shadow-black/30',

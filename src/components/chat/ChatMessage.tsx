@@ -51,31 +51,31 @@ export const ChatMessage = ({ message }: ChatMessageProps) => {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}
-        className="group relative mb-8 flex justify-end"
+        className="group relative mb-6 sm:mb-8 flex justify-end"
       >
-        <div className="flex gap-4 max-w-[80%]">
+        <div className="flex gap-2 sm:gap-4 max-w-[90%] sm:max-w-[80%]">
           {/* Message Content */}
           <div className="flex-1 min-w-0">
             {/* Header */}
-            <div className="flex items-baseline gap-2 mb-2 justify-end">
-              <span className="text-xs text-gray-500 dark:text-gray-400">
+            <div className="flex items-baseline gap-1.5 sm:gap-2 mb-1.5 sm:mb-2 justify-end">
+              <span className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">
                 {formatTime(new Date(message.timestamp))}
               </span>
-              <span className="text-sm font-semibold text-gray-900 dark:text-white">
+              <span className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white">
                 You
               </span>
             </div>
 
             {/* Message Body */}
-            <div className="text-sm text-gray-900 dark:text-gray-100 leading-relaxed text-right">
+            <div className="text-xs sm:text-sm text-gray-900 dark:text-gray-100 leading-relaxed text-right">
               <p className="whitespace-pre-wrap">{message.content}</p>
             </div>
           </div>
 
           {/* Avatar */}
           <div className="flex-shrink-0">
-            <div className="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-              <User className="w-4 h-4 text-gray-600 dark:text-gray-300" strokeWidth={2} />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+              <User className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-gray-600 dark:text-gray-300" strokeWidth={2} />
             </div>
           </div>
         </div>
@@ -89,33 +89,33 @@ export const ChatMessage = ({ message }: ChatMessageProps) => {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="group relative mb-8"
+      className="group relative mb-6 sm:mb-8"
     >
-      <div className="flex gap-4">
+      <div className="flex gap-2 sm:gap-4">
         {/* Avatar */}
         <div className="flex-shrink-0">
           <div className={cn(
-            'w-8 h-8 rounded-md flex items-center justify-center',
+            'w-7 h-7 sm:w-8 sm:h-8 rounded-md flex items-center justify-center',
             getAgentColor(agent?.color || 'blue')
           )}>
-            <Icon className="w-4 h-4" strokeWidth={2} />
+            <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2} />
           </div>
         </div>
 
         {/* Message Content */}
         <div className="flex-1 min-w-0">
           {/* Header */}
-          <div className="flex items-baseline gap-2 mb-2">
-            <span className="text-sm font-semibold text-gray-900 dark:text-white">
+          <div className="flex items-baseline gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+            <span className="text-xs sm:text-sm font-semibold text-gray-900 dark:text-white">
               {agent?.name || 'Assistant'}
             </span>
-            <span className="text-xs text-gray-500 dark:text-gray-400">
+            <span className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">
               {formatTime(new Date(message.timestamp))}
             </span>
           </div>
 
           {/* Message Body */}
-          <div className="text-sm text-gray-900 dark:text-gray-100 leading-relaxed">
+          <div className="text-xs sm:text-sm text-gray-900 dark:text-gray-100 leading-relaxed">
             {message.content ? (
               <div className="prose prose-sm dark:prose-invert max-w-none">
                 <MarkdownRenderer content={message.content} />
@@ -125,13 +125,13 @@ export const ChatMessage = ({ message }: ChatMessageProps) => {
               <motion.span
                 animate={{ opacity: [1, 0, 1] }}
                 transition={{ duration: 0.8, repeat: Infinity }}
-                className="inline-block w-1.5 h-4 bg-gray-900 dark:bg-white ml-0.5 align-middle"
+                className="inline-block w-1 h-3 sm:w-1.5 sm:h-4 bg-gray-900 dark:bg-white ml-0.5 align-middle"
               />
             )}
             {message.isStreaming && !message.content && (
-              <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 py-2">
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span className="text-sm">Thinking...</span>
+              <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400 py-1.5 sm:py-2">
+                <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" />
+                <span className="text-xs sm:text-sm">Thinking...</span>
               </div>
             )}
           </div>

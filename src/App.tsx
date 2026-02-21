@@ -10,7 +10,7 @@ import { ChatInput } from './components/chat/ChatInput';
 import { AuthPage } from './components/auth/AuthPage';
 
 function App() {
-  const { theme, chatHistory, activeAgentId, isAuthLoading } = useStore();
+  const { theme, chatHistory, activeAgentId, isAuthLoading, isSidebarOpen, toggleSidebar } = useStore();
   const { user } = useAuth();
 
   useEffect(() => {
@@ -21,6 +21,13 @@ function App() {
       document.documentElement.classList.remove('dark');
     }
   }, [theme]);
+
+  useEffect(() => {
+    // Close sidebar on mobile on initial load
+    if (window.innerWidth < 1024 && isSidebarOpen) {
+      toggleSidebar();
+    }
+  }, []);
 
   const messages = activeAgentId ? chatHistory[activeAgentId] || [] : [];
   const hasMessages = messages.length > 0;
@@ -74,12 +81,12 @@ function App() {
 
   // Main app (authenticated)
   return (
-    <div className="flex h-screen overflow-hidden bg-white dark:bg-gray-950">
+    <div className="flex h-screen overflow-hidden bg-white dark:bg-gray-950 relative">
       {/* Sidebar */}
       <Sidebar />
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col overflow-hidden">
+      <div className="flex-1 flex flex-col overflow-hidden w-full lg:w-auto">
         {/* Top Bar */}
         <ChatTopBar />
 

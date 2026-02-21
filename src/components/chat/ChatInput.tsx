@@ -43,7 +43,7 @@ export const ChatInput = ({ centered = false }: ChatInputProps) => {
       <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-white/0 to-white/80 dark:from-gray-950/0 dark:to-gray-950/80 pointer-events-none" />
 
       <div className={cn(
-        'relative px-4 pb-4 pt-4',
+        'relative px-3 sm:px-4 pb-3 sm:pb-4 pt-3 sm:pt-4',
         !centered && 'max-w-4xl mx-auto'
       )}>
         {/* Input Container */}
@@ -55,8 +55,8 @@ export const ChatInput = ({ centered = false }: ChatInputProps) => {
         >
           <div
             className={cn(
-              'relative flex items-center gap-2.5 px-3 py-2',
-              'rounded-[20px] transition-all duration-300',
+              'relative flex items-center gap-1.5 sm:gap-2.5 px-2 sm:px-3 py-1.5 sm:py-2',
+              'rounded-[16px] sm:rounded-[20px] transition-all duration-300',
               'border-2',
               isFocused || hasContent
                 ? 'border-gray-900/20 dark:border-gray-100/20 shadow-xl shadow-gray-900/5 dark:shadow-gray-100/5'
@@ -66,12 +66,12 @@ export const ChatInput = ({ centered = false }: ChatInputProps) => {
             )}
           >
             {/* Model Selector - Inside input */}
-            <div className="flex-shrink-0">
+            <div className="flex-shrink-0 hidden sm:block">
               <ModelSelector />
             </div>
 
             {/* Divider */}
-            <div className="h-6 w-px bg-gray-200 dark:bg-gray-700 flex-shrink-0" />
+            <div className="h-6 w-px bg-gray-200 dark:bg-gray-700 flex-shrink-0 hidden sm:block" />
 
             {/* Textarea */}
             <TextareaAutosize
@@ -83,10 +83,10 @@ export const ChatInput = ({ centered = false }: ChatInputProps) => {
               placeholder="Ask anything..."
               disabled={isStreaming}
               minRows={1}
-              maxRows={8}
+              maxRows={6}
               className={cn(
                 'flex-1 bg-transparent resize-none outline-none',
-                'text-[15px] leading-[1.5] text-gray-900 dark:text-gray-100',
+                'text-sm sm:text-[15px] leading-[1.5] text-gray-900 dark:text-gray-100',
                 'placeholder:text-gray-400 dark:placeholder:text-gray-500',
                 'disabled:opacity-50 disabled:cursor-not-allowed',
                 'py-0.5'
@@ -94,8 +94,8 @@ export const ChatInput = ({ centered = false }: ChatInputProps) => {
             />
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-1 flex-shrink-0">
-              {/* Attachment Button */}
+            <div className="flex items-center gap-0.5 sm:gap-1 flex-shrink-0">
+              {/* Attachment Button - Hidden on mobile */}
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -105,7 +105,8 @@ export const ChatInput = ({ centered = false }: ChatInputProps) => {
                   'p-2 rounded-lg transition-all duration-200',
                   'hover:bg-gray-100 dark:hover:bg-gray-800',
                   'disabled:opacity-30 disabled:cursor-not-allowed',
-                  'group/attach'
+                  'group/attach',
+                  'hidden sm:flex'
                 )}
                 title="Attach file (Coming soon)"
               >
@@ -130,14 +131,14 @@ export const ChatInput = ({ centered = false }: ChatInputProps) => {
                     transition={{ type: 'spring', stiffness: 500, damping: 30 }}
                     onClick={stopGeneration}
                     className={cn(
-                      'p-2 rounded-lg transition-all duration-200',
+                      'p-1.5 sm:p-2 rounded-lg transition-all duration-200',
                       'bg-red-500 hover:bg-red-600 dark:bg-red-600 dark:hover:bg-red-700',
                       'shadow-md shadow-red-500/20 hover:shadow-lg hover:shadow-red-500/25',
                       'active:scale-95'
                     )}
                     title="Stop generating"
                   >
-                    <Square className="w-4 h-4 text-white fill-current" strokeWidth={2} />
+                    <Square className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-white fill-current" strokeWidth={2} />
                   </motion.button>
                 ) : (
                   <motion.button
@@ -149,7 +150,7 @@ export const ChatInput = ({ centered = false }: ChatInputProps) => {
                     onClick={handleSubmit}
                     disabled={!hasContent}
                     className={cn(
-                      'p-2 rounded-lg transition-all duration-200',
+                      'p-1.5 sm:p-2 rounded-lg transition-all duration-200',
                       hasContent
                         ? 'bg-gray-900 hover:bg-gray-800 dark:bg-white dark:hover:bg-gray-100 shadow-md shadow-gray-900/15 dark:shadow-white/15 hover:shadow-lg active:scale-95'
                         : 'bg-gray-100 dark:bg-gray-800 cursor-not-allowed opacity-40'
@@ -158,7 +159,7 @@ export const ChatInput = ({ centered = false }: ChatInputProps) => {
                   >
                     <ArrowUp
                       className={cn(
-                        'w-4 h-4 transition-all duration-200',
+                        'w-3.5 h-3.5 sm:w-4 sm:h-4 transition-all duration-200',
                         hasContent
                           ? 'text-white dark:text-gray-900'
                           : 'text-gray-400 dark:text-gray-600'
@@ -189,9 +190,9 @@ export const ChatInput = ({ centered = false }: ChatInputProps) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="mt-2 px-2"
+            className="mt-1.5 sm:mt-2 px-2"
           >
-            <p className="text-[10px] text-gray-400 dark:text-gray-600 text-center font-medium tracking-wide">
+            <p className="text-[9px] sm:text-[10px] text-gray-400 dark:text-gray-600 text-center font-medium tracking-wide">
               AgentHub can make mistakes. Verify important information.
             </p>
           </motion.div>
